@@ -26,7 +26,7 @@ uint64_t gather16(const uint16_t* val, const uint16_t* idx_ptr, uint64_t n)
     vuint16m1_t v_idx = __riscv_vle16_v_u16m1(idx_ptr, vl);
     vuint16m1_t v_x   = __riscv_vluxei16_v_u16m1(val, v_idx, vl);
 
-    v_y = __riscv_vadd_vv_u16m1(v_y, v_x, vl);
+    v_y = __riscv_vadd_vv_u16m1_tu(v_y, v_y, v_x, vl);
 
     val += vl;
     idx_ptr += vl;

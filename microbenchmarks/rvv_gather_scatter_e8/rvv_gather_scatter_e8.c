@@ -26,7 +26,7 @@ uint64_t gather8(const uint8_t* val, const uint8_t* idx_ptr, uint64_t n)
     vuint8m1_t v_idx = __riscv_vle8_v_u8m1(idx_ptr, vl);
     vuint8m1_t v_x   = __riscv_vluxei8_v_u8m1(val, v_idx, vl);
 
-    v_y = __riscv_vadd_vv_u8m1(v_y, v_x, vl);
+    v_y = __riscv_vadd_vv_u8m1_tu(v_y, v_y, v_x, vl);
 
     val += vl;
     idx_ptr += vl;
